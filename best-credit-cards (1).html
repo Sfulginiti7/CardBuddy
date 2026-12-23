@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CardBuddy</title>
+<meta name="claude:search" content="CardBuddy, a filterable list of popular US credit cards for cash back, travel, groceries, airlines, hotels and 0% APR. Pick a category, set a maximum annual fee, and sort to compare rewards rates, fees and highlights. Similar to a credit card comparison site. Also lets you save cards you already own and compare which one earns the most for dining, groceries, gas, streaming, bills, transit, energy and more.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="CardBuddy helps you pick the right card for every purchase. Add the credit and debit cards you own, then see which one earns the most for dining, groceries, gas, travel and more. Browse 170+ cards to find better ones.">
+<meta name="theme-color" content="#0b6e4f">
+<meta property="og:title" content="CardBuddy">
+<meta property="og:description" content="Find the best card in your wallet for every purchase, and discover cards that could earn more.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%B3%3C/text%3E%3C/svg%3E">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f7f9;--card:#fff;--tx:#1a1d23;--mu:#5c6572;--bd:#e1e4ea;--ac:#0b6e4f;--acbg:#e3f4ec}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14161a;--card:#1d2026;--tx:#eceef2;--mu:#9aa3b0;--bd:#2d323b;--ac:#5fd3a2;--acbg:#173326}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14161a;--card:#1d2026;--tx:#eceef2;--mu:#9aa3b0;--bd:#2d323b;--ac:#5fd3a2;--acbg:#173326}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 16px 40px}
+h1{margin:0 0 4px;font-size:1.6rem}
+.sub{color:var(--mu);margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 13px;border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem}
+.chip.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.bar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:18px;color:var(--mu);font-size:.9rem}
+select{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:6px 8px;font:inherit}
+input[type=range]{vertical-align:middle;accent-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.c h2{margin:0;font-size:1.05rem}
+.iss{color:var(--mu);font-size:.85rem;margin-top:-6px}
+.stats{display:flex;gap:18px;margin:4px 0}
+.stats b{display:block;font-size:1.15rem}
+.stats span{color:var(--mu);font-size:.78rem}
+.tag{display:inline-block;background:var(--acbg);color:var(--ac);border-radius:6px;padding:2px 8px;font-size:.75rem;margin:0 4px 4px 0}
+.c p{margin:0;font-size:.9rem}
+.pro{color:var(--mu)}
+.empty{color:var(--mu);padding:30px 0;text-align:center}
+#p1 h2,#fin h2{margin:0 0 4px;font-size:1.3rem}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.row label{color:var(--mu);font-size:.85rem;display:flex;flex-direction:column;gap:2px}
+input[type=text],input[type=number]{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:6px 8px;font:inherit;width:120px}
+.btn{background:var(--ac);color:var(--bg);border:0;border-radius:8px;padding:7px 14px;font:inherit;cursor:pointer}
+.btn.g{background:transparent;color:var(--mu);border:1px solid var(--bd);padding:3px 9px;font-size:.8rem}
+summary{cursor:pointer;color:var(--ac);margin:6px 0 10px}
+.wc{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--bd);padding:8px 0;font-size:.92rem}
+.vd{background:var(--acbg);color:var(--tx);border-radius:10px;padding:12px;margin-bottom:12px}
+.cr{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--bd);padding:8px 0;font-size:.92rem}
+.cr .m{color:var(--mu);font-size:.8rem}
+.in{color:var(--ac);font-size:.75rem;font-weight:600;margin-left:6px}
+.tabs{display:flex;gap:8px;margin:0 0 20px}.tab{flex:1;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:10px;border-radius:10px;cursor:pointer;font:inherit;font-weight:600}.tab.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.hid{display:none}h3{margin:18px 0 8px;font-size:1.05rem}
+.rt{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;font-size:.82rem;margin:4px 0}.rt div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--bd);padding:2px 4px}.rt span{color:var(--mu)}.rt .sel{background:var(--acbg);border-radius:4px}.c .btn{align-self:flex-start;margin-top:auto}
+.cb{position:relative;flex:1;min-width:230px;max-width:430px}.cb input[type=text]{width:100%;padding:9px 40px 9px 12px;border-radius:10px}
+.tg{position:absolute;right:4px;top:4px;bottom:4px;border:0;background:transparent;color:var(--mu);cursor:pointer;font-size:1rem;padding:0 10px;border-radius:8px}.tg:hover{background:var(--acbg);color:var(--ac)}
+.dd{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;max-height:340px;overflow-y:auto;background:var(--card);border:1px solid var(--bd);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.dd .gh{position:sticky;top:0;background:var(--card);color:var(--ac);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:9px 12px 4px;border-bottom:1px solid var(--bd)}
+.dd .it{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;cursor:pointer;font-size:.92rem}.dd .it:hover{background:var(--acbg)}.dd .it small{color:var(--mu);white-space:nowrap}.dd .it.own{opacity:.5}
+.bp{border-color:var(--ac)}.bh{margin-bottom:10px}.bg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:6px}.bc{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px}.bc.first{background:var(--acbg);border-color:var(--ac)}.bn{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ac);font-weight:700}.bp2{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0;font-size:.95rem}.bd{font-size:1.4rem;font-weight:700;color:var(--ac)}.m2{color:var(--mu);font-size:.8rem}
+.btn.d{background:transparent;color:#d9534f;border:1px solid #d9534f;padding:5px 11px;font-size:.82rem;align-self:flex-start}.btn.d:hover{background:#d9534f;color:#fff}
+.note{margin-top:26px;color:var(--mu);font-size:.8rem}
+</style>
+</head>
+<body>
+<main>
+<h1>CardBuddy</h1>
+<p class="sub">Your cards first, then every other card out there. Your cards stay private in your own browser.</p>
+<div class="m2" id="upd" style="margin:-8px 0 12px"></div>
+<div id="rotBar" class="hid" style="font-size:.88rem"></div>
+<div class="tabs"><button class="tab on" id="t1">My cards</button><button class="tab" id="t2">Find cards</button></div>
+<section id="p1"><h2>My cards</h2>
+<p class="sub">Pick a category to see which of your cards is best to use, with every card’s benefits below.</p>
+<div class="row"><label>Search my cards<input type="text" id="q1" placeholder="Card or bank" style="width:220px"></label></div>
+<div class="box bp"><div class="row"><label>Purchase amount ($)<input type="number" id="pa1" min="0" value="200"></label></div><div id="best1"></div></div>
+<div class="box"><h3 style="margin-top:0">What are you planning to buy?</h3>
+<div class="chips" id="chips1"></div><select id="catSel" class="hid"></select>
+<div class="row"><label>Monthly spend ($)<input type="number" id="sp" min="0" value="500"></label></div><div id="vd"></div><div id="cmp"></div></div>
+<h3>Your cards and their benefits</h3>
+<div id="rmMsg" class="m2" style="margin-bottom:8px"></div>
+<div class="grid" id="wl"></div>
+<div class="box" style="margin-top:14px"><div class="row"><button class="btn" id="goFind">Find &amp; add cards from the full list</button></div>
+<details><summary>Add a card manually</summary><div class="row"><label>Card name<input type="text" id="cn"></label><label>Annual fee ($)<input type="number" id="cf" min="0" value="0"></label></div><div class="row" id="cr"></div><button class="btn" id="cadd">Add custom card</button></details>
+<details><summary>Back up or move my cards</summary><div class="row"><button class="btn g" id="bkShow">Show my cards code</button><button class="btn g" id="bkLoad">Load cards from code</button><button class="btn d" id="bkClear">Clear all my cards</button></div><textarea id="bk" rows="3" style="width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;font:inherit;font-size:.8rem" placeholder="Your cards code appears here. Paste a code here to load it."></textarea><div id="bkMsg" class="m2"></div></details>
+</div></section>
+<section id="fin" class="hid"><h2>Find cards</h2>
+<p class="sub">Every card in the list. Pick a “Best for” category to see which card is best, then add it to My cards.</p>
+<div class="box"><h3 style="margin-top:0">Add cards to My cards</h3><div class="row"><div class="cb"><input type="text" id="addSel" placeholder="Search for your card or bank" autocomplete="off"><button type="button" class="tg" id="tg" aria-label="Show all cards">&#9662;</button><div class="dd hid" id="dd"></div></div><button class="btn" id="addBtn">Add to my cards</button></div><div id="addMsg" style="color:var(--mu);font-size:.85rem">Pick from the list, or tap Add to my cards on any card below. You can remove cards on the My cards page.</div></div>
+<div class="box bp"><div class="row"><label>Purchase amount ($)<input type="number" id="pa2" min="0" value="200"></label></div><div id="best2"></div></div>
+<div class="chips" id="chips"></div>
+<div class="bar">
+<label>Max annual fee: <b id="feeLbl">Any</b> <input type="range" id="fee" min="0" max="900" step="5" value="900"></label>
+<label>Search <input type="text" id="q" placeholder="Card or bank"></label>
+<label>Sort by <select id="sort"><option value="rank">Editors’ favorites / best rate</option><option value="fee">Lowest annual fee</option><option value="name">Name</option></select></label>
+</div>
+<div class="grid" id="grid"></div></section>
+<p class="note">Your cards are saved only in your own browser, so nothing is uploaded and anyone you share this page with starts with their own empty list. Rates, bonuses and fees are approximate, drawn from 2026 editorial roundups (NerdWallet, Money, Investopedia) and issuer pages (Citizens, TD, Robinhood), and change often. Cards with a rotating or chosen category (Citi Custom Cash, BofA Customized Cash, TD Cash) show their best rate, which applies only to the category you pick. Points and miles are valued at 1¢ each unless noted (Marriott about 0.7–0.8¢, Hilton and IHG about 0.5¢), and the dollar figures use those values. Most cards don’t earn rewards on rent, so it shows 0% for them. Debit cards usually need direct deposit or have monthly caps, and several have category rewards that are not modeled in the category comparison, so they show at 0%. For streaming, bills, transit, energy, drugstores and entertainment, a card is shown at its base rate unless I know of a specific bonus, so some cards may be understated there. Cards tagged “Verify terms” were added from my general knowledge without checking the issuer, so treat their fees and rates as rough. I’m not a financial advisor, so confirm current terms and eligibility with the issuer before applying.</p>
+</main>
+<script>
+/* ================= QUARTERLY UPDATE SECTION =================
+   Edit only this block each quarter. Change RATES_UPDATED, then add or edit entries in ROTATING.
+   cats uses category numbers: 0 dining, 1 groceries, 2 gas, 3 travel, 4 online, 6 streaming, 7 bills & utilities,
+   Each group adds 4 points on top of the card's normal rate in those categories (bonus:4 is the default; change it per group if a card differs).
+   8 transit, 9 energy & EV, 10 drugstores, 11 entertainment, 15 wholesale clubs, 16 home improvement, 18 Amazon, 19 Walmart & Target.
+   The page picks the entry whose from/to dates include today, so it switches quarters by itself. */
+var RATES_UPDATED="December 22, 2026";
+var ROTATING=[
+{label:"Q4 2026",from:"2026-10-01",to:"2026-12-31",ends:"Dec 31",groups:[
+ {name:"Discover it Cash Back and Student Cash Back",cards:["Discover it Cash Back","Discover it Student Cash Back"],cats:[11,0,7],text:"entertainment, restaurants and utilities"},
+ {name:"Chase Freedom Flex",cards:["Chase Freedom Flex"],cats:[1,0],text:"grocery stores (not Walmart or Target), dining (up to 7% total on the Flex) and American Red Cross donations"}]},
+{label:"Q1 2027",from:"2027-01-01",to:"2027-03-31",ends:"Mar 31",groups:[
+ {name:"Discover it Cash Back and Student Cash Back",cards:["Discover it Cash Back","Discover it Student Cash Back"],cats:[1,16],text:"grocery stores, home improvement stores and department stores"},
+ {name:"Chase Freedom Flex",cards:["Chase Freedom Flex"],cats:[1,6],text:"grocery stores (not Walmart or Target) and select streaming services"}]},
+{label:"Q2 2027",from:"2027-04-01",to:"2027-06-30",ends:"Jun 30",groups:[
+ {name:"Chase Freedom Flex",cards:["Chase Freedom Flex"],cats:[2,9,8,11],text:"gas stations and EV charging, public transit and live entertainment"}]}
+];
+/* ================= END QUARTERLY UPDATE SECTION ================= */
+var T0=new Date(),td=T0.getFullYear()+"-"+("0"+(T0.getMonth()+1)).slice(-2)+"-"+("0"+T0.getDate()).slice(-2);
+function curQ(){for(var i=0;i<ROTATING.length;i++)if(td>=ROTATING[i].from&&td<=ROTATING[i].to)return ROTATING[i];return null}
+function nextQ(){var b=null;ROTATING.forEach(function(q){if(q.from>td&&(!b||q.from<b.from))b=q});return b}
+function rotBar(){var c=curQ(),n=nextQ(),h="",f=function(q){return q.groups.map(function(g){return g.name+": "+g.text}).join(" · ")};
+if(c)h+='<b>Rotating 5% categories now ('+c.label+', through '+c.ends+'):</b> '+f(c);
+if(n)h+=(h?'<br>':'')+'<b>Coming '+n.label+':</b> '+f(n);
+if(h)h+='<br><span class="m2">5% on up to $1,500 a quarter with activation. The current quarter is already included in the rates below.</span>';
+var b=document.getElementById("rotBar");b.innerHTML=h;b.className=h?"box":"hid";document.getElementById("upd").textContent="Rates last updated: "+RATES_UPDATED}
+var CARDS=[
+{n:"Chase Sapphire Preferred",i:"Chase",f:95,r:"1x–5x points",cat:["travel"],t:"Flexible points with airline and hotel transfer partners and primary rental car coverage.",k:1},
+{n:"Capital One Venture X",i:"Capital One",f:395,r:"2x–10x miles",cat:["travel"],t:"Premium travel perks: lounge access, anniversary bonus and travel credits.",k:3},
+{n:"Capital One Venture Rewards",i:"Capital One",f:95,r:"2x–5x miles",cat:["travel"],t:"Simple, high flat earn on everything, with a $300 annual Capital One Travel credit.",k:4},
+{n:"Wells Fargo Autograph",i:"Wells Fargo",f:0,r:"1x–3x points",cat:["travel","nofee","apr"],t:"No-fee travel card with transfer partners and no foreign transaction fees.",k:5},
+{n:"Wells Fargo Active Cash",i:"Wells Fargo",f:0,r:"2% cash back",cat:["cash","nofee","apr"],t:"Flat 2% on everything with an intro 0% APR period.",k:2},
+{n:"Bank of America Unlimited Cash Rewards",i:"Bank of America",f:0,r:"1.5% cash back",cat:["cash","nofee","apr"],t:"Flat 1.5% back, intro 0% APR for 15 billing cycles and a $200 bonus offer.",k:7},
+{n:"Discover it Cash Back",i:"Discover",f:0,r:"1%–5% cash back",cat:["cash","nofee","apr"],t:"5% on rotating quarterly categories (up to $1,500) with first-year cash back match.",k:6},
+{n:"Amex Blue Cash Preferred",i:"American Express",f:95,r:"Up to 6% back",cat:["groceries","cash"],t:"Top pick for US supermarket spending; fee may be waived the first year.",k:8},
+{n:"United Explorer",i:"Chase",f:150,r:"1x–3x miles",cat:["airline"],t:"Free checked bags, lounge passes and statement credits for United flyers.",k:9},
+{n:"World of Hyatt",i:"Chase",f:95,r:"Up to 4x points",cat:["hotel"],t:"Strong hotel value: free night award and elite status perks.",k:10},
+{n:"Marriott Bonvoy Boundless",i:"Chase",f:95,r:"Up to 6x points",cat:["hotel"],t:"Annual free night award and bonus points at Marriott properties.",k:11},
+{n:"Bank of America Customized Cash Rewards",i:"Bank of America",f:0,r:"1%–3% cash back",cat:["cash","nofee","apr"],t:"3% in a category you choose (such as gas or online shopping), 2% at grocery stores and wholesale clubs, with quarterly caps.",k:12},
+{n:"Bank of America Premium Rewards",i:"Bank of America",f:95,r:"1.5x–2x points",cat:["travel"],t:"2x on travel and dining, 1.5x on everything else; bonus for Bank of America Preferred Rewards members.",k:13},
+{n:"Citizens Summit World Mastercard",i:"Citizens",f:0,r:"1.5%–3% cash back",cat:["cash","nofee","groceries"],t:"3% on dining and groceries, 1.5% on everything else. No welcome offer.",k:14},
+{n:"Citi Double Cash",i:"Citi",f:0,r:"2% cash back",cat:["cash","nofee","apr"],t:"Flat 2% (1% when you buy, 1% when you pay) with a balance transfer intro offer.",k:15},
+{n:"Citi Custom Cash",i:"Citi",f:0,r:"1%–5% cash back",cat:["cash","nofee","apr"],t:"5% in your top eligible spending category each cycle (up to $500), 1% on the rest.",k:16},
+{n:"Citi Strata Premier",i:"Citi",f:95,r:"1x–3x points",cat:["travel"],t:"3x on dining, supermarkets, gas, and air travel and hotels, with transfer partners.",k:17},
+{n:"Amex Gold",i:"American Express",f:325,r:"1x–4x points",cat:["groceries","travel"],t:"4x on dining and US supermarkets, 3x on flights, with dining and other statement credits.",k:18},
+{n:"Amex Platinum",i:"American Express",f:895,r:"1x–5x points",cat:["travel"],t:"Premium lounge access and large travel credits; 5x on flights and prepaid hotels booked with Amex.",k:19},
+{n:"Amex Blue Cash Everyday",i:"American Express",f:0,r:"1%–3% cash back",cat:["groceries","cash","nofee","apr"],t:"3% at US supermarkets, gas stations and online retail (capped), 1% elsewhere.",k:20},
+{n:"Capital One Savor",i:"Capital One",f:0,r:"1%–3% cash back",cat:["cash","nofee"],t:"3% on dining, groceries, entertainment and streaming; 1% on the rest.",k:21},
+{n:"Capital One Quicksilver",i:"Capital One",f:0,r:"1.5% cash back",cat:["cash","nofee","apr"],t:"Simple flat 1.5% back with an intro 0% APR period.",k:22},
+{n:"TD Double Up",i:"TD Bank",f:0,r:"2% cash back",cat:["cash","nofee","apr"],t:"Flat 2% with no caps. Availability is limited to TD’s footprint states, and there is a 3% foreign transaction fee.",k:23},
+{n:"TD Cash",i:"TD Bank",f:0,r:"1%–3% cash back",cat:["cash","nofee","apr"],t:"3% and 2% in your top two chosen spend categories (switch quarterly), 1% on everything else. TD footprint states only.",k:24},
+{n:"Robinhood Gold Card",i:"Robinhood",f:50,r:"3% cash back",cat:["cash"],t:"Flat 3% on everything, 5% on travel via the Robinhood portal. No card fee, but it needs a Robinhood Gold membership ($50/yr shown here).",k:25}
+];
+var CATS=[["all","All"],["cash","Cash back"],["travel","Travel"],["groceries","Groceries"],["airline","Airline"],["hotel","Hotel"],["apr","0% intro APR"],["nofee","No annual fee"],["debit","Debit cards"],["k0","Best for dining"],["k1","Best for groceries"],["k2","Best for gas"],["k6","Best for streaming"],["k7","Best for bills"],["k8","Best for transit"],["k9","Best for energy & EV"],["k10","Best for drugstores"],["k11","Best for entertainment"],["k3","Best for travel spend"],["k4","Best for online"],["k12","Best for flights"],["k13","Best for hotels"],["k14","Best for rent"],["k15","Best for wholesale clubs"],["k16","Best for home improvement"],["k17","Best for fitness"],["k18","Best for Amazon"],["k19","Best for Walmart & Target"],["k20","Best for phone & internet"],["k21","Best for office supplies"],["k22","Best for shipping & ads"]];
+var NAMES={cash:"Cash back",travel:"Travel",groceries:"Groceries",airline:"Airline",hotel:"Hotel",apr:"0% intro APR",nofee:"No annual fee",debit:"Debit card"};
+var cat="all";
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(){
+var max=+document.getElementById("fee").value,s=document.getElementById("sort").value;
+document.getElementById("feeLbl").textContent=max>=900?"Any":"$"+max;
+var q=document.getElementById("q").value.trim().toLowerCase();
+var list=CARDS.filter(function(c){return(cat==="all"||(cat.charAt(0)==="k"?br(c)>(+cat.slice(1)===14?0:full(c.n)[5]):c.cat.indexOf(cat)>-1))&&c.f<=max&&(!q||(c.n+" "+c.i).toLowerCase().indexOf(q)>-1)});
+list.sort(function(a,b){return s==="fee"?a.f-b.f||a.k-b.k:s==="name"?a.n.localeCompare(b.n):cat.charAt(0)==="k"?br(b)-br(a)||a.k-b.k:a.k-b.k});
+var g=document.getElementById("grid");panel2(list);
+g.innerHTML=list.length?list.map(function(c){
+return '<div class="c"><h2>'+esc(c.n)+'</h2><div class="iss">'+esc(c.i)+'</div><div class="stats"><div><b>'+(c.f?"$"+c.f:"$0")+'</b><span>Annual fee</span></div><div><b>'+esc(c.r)+'</b><span>Rewards rate</span></div></div><div>'+c.cat.map(function(x){return'<span class="tag">'+NAMES[x]+'</span>'}).join("")+(cat.charAt(0)==="k"?'<span class="tag"><b>'+KL[+cat.slice(1)]+' '+rv(c.n,full(c.n)[+cat.slice(1)])+'</b></span>':'')+(c.v?'<span class="tag" style="background:transparent;border:1px solid var(--bd);color:var(--mu)">Verify terms</span>':'')+'</div><p class="pro">'+esc(c.t)+'</p><button class="btn g" onclick="addIdx('+CARDS.indexOf(c)+')">'+(wallet&&has(c.n)?'&#10003; In my cards (tap to remove)':'Add to my cards')+'</button></div>'}).join(""):'<div class="empty">No cards match. Try raising the fee limit.</div>';
+}
+var ch=document.getElementById("chips");
+CATS.forEach(function(x){var b=document.createElement("button");b.className="chip"+(x[0]===cat?" on":"");b.textContent=x[1];
+b.onclick=function(){cat=x[0];[].forEach.call(ch.children,function(e){e.classList.remove("on")});b.classList.add("on");render()};ch.appendChild(b)});
+document.getElementById("fee").oninput=render;document.getElementById("sort").onchange=render;
+render();
+/* wallet: rates are approximate % back per $1 (dining, groceries, gas, travel, online, everything else) */
+var RT={"Chase Sapphire Preferred":[3,3,1,2,1,1],"Capital One Venture X":[2,2,2,2,2,2],"Capital One Venture Rewards":[2,2,2,2,2,2],"Wells Fargo Autograph":[3,1,3,3,1,1],"Wells Fargo Active Cash":[2,2,2,2,2,2],"Bank of America Unlimited Cash Rewards":[1.5,1.5,1.5,1.5,1.5,1.5],"Discover it Cash Back":[1,1,1,1,1,1],"Amex Blue Cash Preferred":[1,6,3,1,1,1],"United Explorer":[2,1,1,2,1,1],"World of Hyatt":[2,1,1,2,1,1],"Marriott Bonvoy Boundless":[2.4,2.4,2.4,1.6,1.6,1.6],"Bank of America Customized Cash Rewards":[1,2,3,1,1,1],"Bank of America Premium Rewards":[2,1.5,1.5,2,1.5,1.5],"Citizens Summit World Mastercard":[3,3,1.5,1.5,1.5,1.5],"Citi Double Cash":[2,2,2,2,2,2],"Citi Custom Cash":[5,5,5,5,1,1],"Citi Strata Premier":[3,3,3,3,1,1],"Amex Gold":[4,4,1,3,1,1],"Amex Platinum":[1,1,1,5,1,1],"Amex Blue Cash Everyday":[1,3,3,1,3,1],"Capital One Savor":[3,3,1,1,1,1],"Capital One Quicksilver":[1.5,1.5,1.5,1.5,1.5,1.5],"TD Double Up":[2,2,2,2,2,2],"TD Cash":[3,2,1,1,1,1],"Robinhood Gold Card":[3,3,3,3,3,3]};
+/* extra cards: c=cash t=travel g=groceries a=airline h=hotel p=0% APR n=no fee. Entered from general knowledge, so flagged for verification. */
+var CM={c:"cash",t:"travel",g:"groceries",a:"airline",h:"hotel",p:"apr",n:"nofee",d:"debit"},K=26;
+function A(n,i,f,r,c,t,x,ok){CARDS.push({n:n,i:i,f:f,r:r,cat:c.split("").map(function(z){return CM[z]}),t:t,k:++K,v:ok?0:1});RT[n]=typeof x==="number"?[x,x,x,x,x,x]:x}
+A("Chase Freedom Unlimited","Chase",0,"1.5%–5% cash back","cnp","3% on dining and drugstores, 1.5% on everything else, with an intro 0% APR.",[3,1.5,1.5,1.5,1.5,1.5]);
+A("Chase Freedom Flex","Chase",0,"1%–5% cash back","cnp","5% on rotating quarterly categories (activation, capped), 3% on dining and drugstores.",[3,1,1,1,1,1]);
+A("Chase Freedom Rise","Chase",0,"1.5% cash back","cn","Starter card with flat 1.5% back.",1.5);
+A("Chase Sapphire Reserve","Chase",795,"1x–3x points","t","Premium travel card with 3x on travel and dining, lounge access and large annual credits.",[3,1,1,3,1,1]);
+A("Amazon Prime Visa","Chase",0,"1%–5% back","cn","5% at Amazon and Whole Foods with Prime, 2% at gas, restaurants and transit.",[2,1,2,1,1,1]);
+A("Southwest Rapid Rewards Plus","Chase",69,"1x–2x points","a","Entry Southwest card with bonus points on Southwest purchases.",[1,1,1,2,1,1]);
+A("Southwest Rapid Rewards Priority","Chase",149,"1x–3x points","a","Southwest card with an annual travel credit and bonus points.",[1,1,1,2,1,1]);
+A("IHG One Rewards Premier","Chase",99,"3x–10x points","h","Free night each year and IHG elite status.",[2.5,1.5,2.5,2.5,1.5,1.5]);
+A("Marriott Bonvoy Bold","Chase",0,"1x–3x points","hn","No-fee entry Marriott card.",[0.7,0.7,0.7,1.4,0.7,0.7]);
+A("United Quest","Chase",350,"1x–3x miles","a","Annual United credits and bonus miles on United, travel and dining.",[2,1,1,2,1,1]);
+A("United Club Infinite","Chase",695,"1x–4x miles","a","United Club lounge membership with bonus miles on United.",[2,1,1,2,1,1]);
+A("Disney Visa","Chase",0,"1%–2% back","cn","Disney Rewards Dollars with bonus on gas, groceries and dining.",[2,2,2,1,1,1]);
+A("Amex Green","American Express",150,"1x–3x points","t","3x on travel, transit and dining with a CLEAR credit.",[3,1,1,3,1,1]);
+A("Amex EveryDay","American Express",0,"1x–2x points","gn","2x at US supermarkets with a bonus for 20+ purchases a month.",[1,2,1,1,1,1]);
+A("Amex EveryDay Preferred","American Express",95,"1x–3x points","g","3x at US supermarkets (capped), 2x at gas and transit.",[1,3,2,1,1,1]);
+A("Delta SkyMiles Blue","American Express",0,"1x–2x miles","an","No-fee Delta card with 2x on Delta and dining.",[2,1,1,2,1,1]);
+A("Delta SkyMiles Gold","American Express",150,"1x–2x miles","a","Free first checked bag and 2x on Delta, dining and groceries.",[2,2,1,2,1,1]);
+A("Delta SkyMiles Platinum","American Express",350,"1x–3x miles","a","3x on Delta and hotels, 2x on dining and groceries, annual companion certificate.",[2,2,1,3,1,1]);
+A("Delta SkyMiles Reserve","American Express",650,"1x–3x miles","a","Delta Sky Club access and companion certificate.",[1,1,1,3,1,1]);
+A("Hilton Honors","American Express",0,"3x–7x points","hn","No-fee Hilton card with bonus points on dining, groceries and gas.",[2.5,2.5,2.5,1.5,1.5,1.5]);
+A("Hilton Honors Surpass","American Express",150,"3x–12x points","h","Automatic Hilton Gold status and bonus on dining, groceries and gas.",[3,3,3,1.5,1.5,1.5]);
+A("Hilton Honors Aspire","American Express",550,"3x–14x points","h","Hilton Diamond status, free night and resort credits.",[3.5,1.5,1.5,3.5,1.5,1.5]);
+A("Marriott Bonvoy Brilliant","American Express",650,"2x–6x points","h","Elite status, free night and dining and travel credits.",[2.1,1.4,1.4,2.1,1.4,1.4]);
+A("Marriott Bonvoy Bevy","American Express",250,"2x–6x points","h","Annual free night and 4x on dining and groceries.",[2.8,2.8,1.4,1.4,1.4,1.4]);
+A("Capital One VentureOne","Capital One",0,"1.25x miles","tn","No-fee travel miles at a flat 1.25x.",1.25);
+A("Capital One Platinum","Capital One",0,"No rewards","n","Basic no-fee card that can help build credit.",0);
+A("Capital One QuicksilverOne","Capital One",39,"1.5% cash back","c","Flat 1.5% back for fair credit.",1.5);
+A("Capital One Quicksilver Secured","Capital One",0,"1.5% cash back","cn","Secured card with a refundable deposit and flat 1.5% back.",1.5);
+A("Capital One Platinum Secured","Capital One",0,"No rewards","n","Secured card for building credit.",0);
+A("Capital One Walmart Rewards","Capital One",0,"1%–5% cash back","cn","5% at Walmart.com, 2% at Walmart stores, dining and travel.",[2,1,1,2,1,1]);
+A("Costco Anywhere Visa","Citi",65,"1%–4% cash back","cg","4% gas, 3% dining and travel, 2% at Costco. Needs a Costco membership.",[3,2,4,3,1,1]);
+A("Citi Diamond Preferred","Citi",0,"No rewards","pn","Long 0% intro APR period for purchases and balance transfers.",0);
+A("Citi Simplicity","Citi",0,"No rewards","pn","No late fees, no penalty APR and a long intro APR.",0);
+A("Citi Rewards+","Citi",0,"1x–2x points","gn","2x at supermarkets and gas (capped); rounds points up.",[1,2,2,1,1,1]);
+A("Citi AAdvantage Platinum Select","Citi",99,"1x–2x miles","a","2x on gas, restaurants and American Airlines.",[2,1,2,1,1,1]);
+A("Citi AAdvantage MileUp","Citi",0,"1x–2x miles","an","No-fee American card with 2x at grocery stores.",[1,2,1,1,1,1]);
+A("Citi AAdvantage Executive","Citi",595,"1x–4x miles","a","Admirals Club membership and premium American perks.",[1,1,1,1,1,1]);
+A("Bank of America Travel Rewards","Bank of America",0,"1.5x points","tn","Flat 1.5x with no foreign transaction fees.",1.5);
+A("Bank of America Premium Rewards Elite","Bank of America",550,"1.5x–2x points","t","Travel and lounge credits with 2x on travel and dining.",[2,1.5,1.5,2,1.5,1.5]);
+A("BankAmericard","Bank of America",0,"No rewards","pn","Simple card with a long intro 0% APR.",0);
+A("Alaska Airlines Visa Signature","Bank of America",95,"1x–3x miles","a","Annual companion fare and bonus miles on Alaska.",[1,1,2,1,1,1]);
+A("Wells Fargo Autograph Journey","Wells Fargo",95,"1x–5x points","t","5x hotels, 4x airlines, 3x dining.",[3,1,1,4,1,1]);
+A("Wells Fargo Reflect","Wells Fargo",0,"No rewards","pn","One of the longest 0% intro APR periods.",0);
+A("Bilt Mastercard","Bilt (Wells Fargo)",0,"1x–3x points","tn","Earn points on rent with no fee, 3x dining, 2x travel.",[3,1,1,2,1,1]);
+A("Discover it Miles","Discover",0,"1.5x miles","tn","Flat 1.5x miles with first-year match.",1.5);
+A("Discover it Chrome","Discover",0,"1%–2% cash back","cnp","2% at gas stations and restaurants (capped).",[2,1,2,1,1,1]);
+A("Discover it Student Cash Back","Discover",0,"1%–5% cash back","cnp","Rotating 5% categories with first-year match for students.",1);
+A("Discover it Secured","Discover",0,"1%–2% cash back","cn","Secured card with 2% at gas and restaurants.",[2,1,2,1,1,1]);
+A("U.S. Bank Altitude Go","U.S. Bank",0,"1x–4x points","n","4x on dining, 2x on groceries, gas and streaming.",[4,2,2,1,1,1]);
+A("U.S. Bank Altitude Connect","U.S. Bank",0,"1x–4x points","tn","4x on gas, EV charging and travel.",[2,2,4,4,1,1]);
+A("U.S. Bank Altitude Reserve","U.S. Bank",400,"1x–3x points","t","Premium travel card with a large travel credit.",[3,1,1,3,1,1]);
+A("U.S. Bank Cash+","U.S. Bank",0,"1%–5% cash back","cn","5% on two categories you choose (capped), 2% on one everyday category.",[2,2,2,1,1,1]);
+A("U.S. Bank Smartly","U.S. Bank",0,"2%–4% cash back","cn","Flat 2%, with up to 4% for US Bank customers with qualifying balances.",2);
+A("U.S. Bank Visa Platinum","U.S. Bank",0,"No rewards","pn","Long intro 0% APR period.",0);
+A("Barclays AAdvantage Aviator Red","Barclays",99,"1x–2x miles","a","Entry American Airlines card with a first checked bag.",[1,1,1,1,1,1]);
+A("JetBlue Plus","Barclays",99,"1x–6x points","a","6x on JetBlue, 2x on dining and groceries.",[2,2,1,1,1,1]);
+A("Uber Visa","Barclays",0,"1%–5% back","cn","5% on Uber, 3% on dining and hotels, 2% online.",[3,1,1,3,2,1]);
+A("Wyndham Rewards Earner Plus","Barclays",75,"1x–6x points","h","Bonus at Wyndham, gas and groceries.",[1,2,2,1,1,1]);
+A("Synchrony Premier","Synchrony",0,"2% cash back","cn","Flat 2% back.",2);
+A("Sam’s Club Mastercard","Synchrony",50,"1%–5% back","cg","5% on gas, 3% on dining and travel. Needs a Sam’s Club membership.",[3,1,5,3,1,1]);
+A("Bread Cashback American Express","Bread Financial",0,"2% cash back","cn","Flat 2% back with no caps.",2);
+A("PayPal Cashback Mastercard","PayPal",0,"2% cash back","cn","Flat 2% back, higher when you use PayPal.",2);
+A("Fidelity Rewards Visa","Fidelity",0,"2% cash back","cn","Flat 2% deposited into an eligible Fidelity account.",2);
+A("Venmo Visa","Venmo",0,"1%–3% cash back","cn","3% in your top category, 2% in your second, 1% elsewhere.",[3,2,1,1,1,1]);
+A("Apple Card","Apple",0,"1%–3% daily cash","cn","3% at Apple and select merchants, 2% with Apple Pay, 1% otherwise.",[2,2,2,2,2,1]);
+A("SoFi Unlimited 2%","SoFi",0,"2% cash back","cn","Flat 2% back, with a boost for SoFi members.",2);
+A("Gemini Credit Card","Gemini",0,"1%–4% in crypto","cn","Rewards paid in crypto, higher on gas, dining and groceries.",[3,2,4,1,1,1]);
+A("Upgrade Cash Rewards Visa","Upgrade",0,"1.5% cash back","cn","Flat 1.5% back on payments.",1.5);
+A("Chime Credit Builder","Chime",0,"No rewards","n","Secured credit builder with no interest or annual fee.",0);
+A("PNC Cash Rewards","PNC",0,"1%–4% cash back","cnp","4% on gas, 3% on dining, 2% on groceries (capped).",[3,2,4,1,1,1]);
+A("PNC Cash Unlimited","PNC",0,"2% cash back","cn","Flat 2% back.",2);
+A("Truist Enjoy Cash","Truist",0,"1%–3% cash back","cn","Bonus cash back on everyday categories. Check Truist for current rates.",[3,2,1,1,1,1]);
+A("Fifth Third 1.5% Cash/Back","Fifth Third",0,"1.5% cash back","cn","Flat 1.5% back.",1.5);
+A("Navy Federal More Rewards","Navy Federal",0,"1x–3x points","n","Bonus points on dining, groceries and gas. Membership required.",[3,3,3,1,1,1]);
+A("Navy Federal Flagship Rewards","Navy Federal",49,"1x–3x points","t","Travel rewards for members, 3x on travel.",[1,1,1,3,1,1]);
+A("Navy Federal cashRewards","Navy Federal",0,"1.5% cash back","cn","Flat 1.5% back for members.",1.5);
+A("Navy Federal GO Rewards","Navy Federal",0,"1x–3x points","n","Bonus points on dining and gas.",[3,1,3,1,1,1]);
+A("Navy Federal Platinum","Navy Federal",0,"No rewards","pn","Low-rate card for members.",0);
+A("USAA Preferred Cash Rewards","USAA",0,"1.5% cash back","cn","Flat 1.5% back for military members and families.",1.5);
+A("USAA Rewards Visa","USAA",0,"1x–2x points","n","Bonus on gas and military bases.",[1,1,2,1,1,1]);
+A("PenFed Power Cash Rewards","PenFed",0,"1.5% cash back","cn","Flat 1.5% back, more for Honors Advantage members.",1.5);
+A("PenFed Platinum Rewards","PenFed",0,"1x–5x points","n","5x on gas and 3x on supermarkets (capped).",[1,3,5,1,1,1]);
+A("PenFed Promise","PenFed",0,"No rewards","pn","Low-rate card for building credit.",0);
+A("Alliant Cashback Visa Signature","Alliant",99,"2.5% cash back","c","Higher rate on the first $10k a year. Fee is waived the first year.",2.5);
+A("Charles Schwab Investor Card","Schwab (Amex)",0,"1.5% cash back","cn","Flat 1.5% back to a Schwab account.",1.5);
+A("Target Circle Card","Target",0,"5% off at Target","n","5% off at Target and Target.com.",1);
+A("Chase Ink Business Unlimited","Chase (business)",0,"1.5% cash back","cnp","Flat 1.5% back for business spending.",1.5);
+A("Chase Ink Business Cash","Chase (business)",0,"1%–5% cash back","cnp","5% on office supplies and internet, 2% at gas and restaurants.",[2,1,2,1,1,1]);
+A("Chase Ink Business Preferred","Chase (business)",95,"1x–3x points","t","3x on travel, shipping and advertising.",[1,1,1,3,1,1]);
+A("Amex Blue Business Plus","American Express (business)",0,"2x points","n","2x on the first $50k a year, then 1x.",2);
+A("Amex Business Platinum","American Express (business)",895,"1x–5x points","t","Premium business travel perks and lounge access.",[1,1,1,5,1,1]);
+A("Marriott Bonvoy Business","American Express (business)",125,"2x–6x points","h","Free night and bonus on Marriott, dining and gas.",[2.8,1.4,2.8,1.4,1.4,1.4]);
+A("Capital One Spark Cash Plus","Capital One (business)",150,"2% cash back","c","Flat 2% for business spending.",2);
+A("Capital One Spark Miles","Capital One (business)",95,"2x miles","t","Flat 2x miles for business spending.",2);
+A("Capital One Venture X Business","Capital One (business)",395,"2x miles","t","Lounge access and anniversary miles for business travel.",2);
+A("Wells Fargo Signify Business Cash","Wells Fargo (business)",0,"2% cash back","cn","Flat 2% for business spending.",2);
+A("Bank of America Business Customized Cash","Bank of America (business)",0,"1%–3% cash back","cn","3% in a chosen category, 2% on dining.",[2,1,3,1,1,1]);
+A("U.S. Bank Triple Cash Rewards","U.S. Bank (business)",0,"1%–5% cash back","cn","3% on gas, EV charging, cell service and restaurants.",[3,1,3,1,1,1]);
+A("Ramp Visa","Ramp (business)",0,"1.5% cash back","cn","Flat 1.5% back on business spending.",1.5);
+A("Citi Secured Mastercard","Citi",0,"No rewards","n","Secured card for building credit.",0);
+A("Citizens Summit Reserve World Elite Mastercard","Citizens",295,"1.5%–3% cash back","ctg","3% on dining, groceries and entertainment (including streaming), 1.5% elsewhere. Priority Pass visits and a Peacock credit. Fee is $95 for Citizens Quest checking customers and $0 for Private Client.",[3,3,1.5,1.5,1.5,1.5],1);
+A("Citizens Spring World Mastercard","Citizens",0,"No rewards","pn","Balance transfer card with a 0% intro APR (18 billing cycles as of March 2026). No annual fee and no penalty APR.",0,1);
+A("Citizens Amp Mastercard","Citizens",0,"No rewards","n","Credit builder with no annual fee, no deposit and no minimum credit score. Upgrade review after six months.",0,1);
+A("Discover Cashback Debit","Discover",0,"1% cash back","dn","Debit card with 1% back on up to $3,000 of purchases a month (max $30). No monthly fee.",1,1);
+A("TAB Spend Mastercard Debit","TAB Bank",0,"1% cash back","dn","1% back on all debit purchases with no category limits, plus a high APY on the balance. No monthly fee.",1,1);
+A("Amex Rewards Checking Debit","American Express",0,"1 point per $2","dn","Earns Membership Rewards points on any debit purchase with no cap (about 0.5% at 1¢ a point).",0.5,1);
+A("PayPal Debit Card","PayPal",0,"Up to 5% back","dn","Up to 5% back (as PayPal points) in select everyday categories. No monthly fee. Category rates are not modeled here.",0,1);
+A("Upgrade Rewards Checking Plus","Upgrade",0,"1%–2% cash back","dn","2% on restaurants, bars, convenience stores, drugstores, gas, utilities and streaming (up to $500 a month), 1% otherwise. Needs a direct deposit.",[2,1,2,1,1,1],1);
+A("Varo Bank Account Debit","Varo",0,"Up to 6% back","dn","Cash back at select merchants, capped at $50 a month. Category rates are not modeled here.",0,1);
+A("OnePay Cash Debit","OnePay",0,"Up to 3% back","dn","Up to 3% back at Walmart with eligible deposits, on up to $150 a month. Rates are not modeled here.",0,1);
+A("Bluevine Business Checking Debit","Bluevine (business)",0,"Up to 4% back","dn","Business debit with up to 4% on fuel, hotels and dining depending on plan. Needs a Bluevine business account.",[4,0,4,4,0,0],1);
+A("LendingClub Rewards Checking Debit","LendingClub",0,"1% cash back","dn","1% back on eligible debit purchases when you meet the balance or direct deposit requirements.",1,1);
+A("Bank5 Connect Debit","Bank5 Connect",0,"1% cash back","dn","1% back when you shop at participating retailers. Rates are not modeled here.",0,1);
+A("PSECU Checking Debit","PSECU",0,"Up to $0.50 per purchase","dn","Small cash back on purchases over $10. Credit union membership required. Rates are not modeled here.",0,1);
+A("Cash App Card","Cash App",0,"Boosts (instant discounts)","dn","Debit card with Boosts that give instant discounts at select merchants. Rates are not modeled here.",0);
+A("Fidelity Cash Management Debit","Fidelity",0,"ATM fee refunds","dn","No cash back, but worldwide ATM fee reimbursement and no foreign transaction fees.",0);
+A("Schwab Investor Checking Debit","Charles Schwab",0,"ATM fee rebates","dn","No cash back, but unlimited ATM fee rebates worldwide and no foreign transaction fees.",0);
+A("Chase Aeroplan Credit Card","Chase",95,"1x–3x points","ta","3x on dining and groceries and 2x on Air Canada, earning Aeroplan points. Check Chase for the current perks.",[3,3,1,2,1,1]);
+A("Marriott Bonvoy Bountiful","Chase",250,"2x–6x points","h","Annual free night, 6x at Marriott and 4x on dining and groceries.",[2.8,2.8,1.4,1.4,1.4,1.4]);
+A("Chase Ink Business Premier","Chase (business)",195,"2%–2.5% cash back","c","Flat 2% on business spending, with a bonus on large purchases.",2);
+A("Discover it Student Chrome","Discover",0,"1%–2% cash back","cnp","2% at gas stations and restaurants (capped) with a first-year match for students.",[2,1,2,1,1,1]);
+A("Amex Blue Business Cash","American Express (business)",0,"2% cash back","cn","2% on the first $50k a year of business purchases, then 1%.",2);
+A("Amex Business Gold","American Express (business)",375,"1x–4x points","t","4x on your top two business categories each month (such as gas, dining or advertising), 1x elsewhere.",[4,1,4,1,1,1]);
+A("Bank of America Business Advantage Unlimited Cash","Bank of America (business)",0,"1.5% cash back","cn","Flat 1.5% back on business spending.",1.5);
+A("Bank of America Business Advantage Travel Rewards","Bank of America (business)",0,"1.5x points","tn","Flat 1.5x points with no foreign transaction fees.",1.5);
+A("Capital One Spark Cash Select","Capital One (business)",0,"1.5% cash back","cn","Flat 1.5% back with no annual fee.",1.5);
+A("Capital One Spark Miles Select","Capital One (business)",0,"1.5x miles","tn","Flat 1.5x miles with no annual fee.",1.5);
+A("Wyndham Rewards Earner","Barclays",0,"1x–5x points","hn","No-fee Wyndham card with bonus points at Wyndham and on gas.",[1,1,2,1,1,1]);
+A("IHG One Rewards Traveler","Chase",0,"1x–3x points","hn","No-fee IHG card with bonus points at IHG hotels.",1);
+A("Lowe’s Advantage Card","Synchrony",0,"5% off at Lowe’s","n","5% off Lowe’s purchases (or promotional financing). Store card only.",0);
+A("United Gateway Card","Chase",0,"1x–2x miles","an","No-fee United card with 2x on United, gas and local transit.",[1,1,2,1,1,1]);
+A("JetBlue Card","Barclays",0,"1x–3x points","an","3x on JetBlue, 2x on dining and groceries.",[2,2,1,1,1,1]);
+A("Upgrade Triple Cash Rewards Visa","Upgrade",0,"1.5%–3% cash back","cn","3% on home, auto and health spending, 1.5% on everything else.",1.5);
+A("OpenSky Plus Secured Visa","OpenSky",0,"No rewards","n","Secured card for building credit with no credit check.",0);
+A("Journey Student Rewards from Capital One","Capital One",0,"1% cash back","cn","Student card with 1% back and a bonus for paying on time.",1);
+A("Frontier Airlines World Mastercard","Barclays",99,"1x–5x miles","a","Bonus miles on Frontier purchases with companion perks.",1);
+A("BP Rewards Visa","FNBO",0,"~15¢ off per gallon","n","15¢ off per gallon at BP and Amoco after the intro period. Shown here as about 4% on gas at $3.50 a gallon.",[0,0,4,0,0,0],1);
+A("Exxon Mobil Smart Card+","Citi",0,"10¢–12¢ off per gallon","n","10¢ off per gallon (12¢ on premium) at Exxon and Mobil. Closed-loop card, so it only works at participating stations. Shown as about 3% on gas.",[0,0,3,0,0,0],1);
+A("Wawa Mastercard","FNBO",0,"5¢ off per gallon","n","5¢ off per gallon at Wawa. Shown as about 1.5% on gas at $3.50 a gallon.",[0,0,1.5,0,0,0],1);
+A("Capital One Spark Cash","Capital One (business)",95,"2% cash back","c","Flat 2% for business spending. The $95 fee is waived the first year.",2,1);
+A("Bank of America Business Advantage Unlimited Cash Secured","Bank of America (business)",0,"1.5% cash back","cn","Secured business card for building credit, with flat 1.5% back.",1.5,1);
+A("AAdvantage Aviator Silver","Barclays",195,"1x–3x miles","a","Bonus miles on American Airlines purchases with a free first checked bag.",[1,1,1,2,1,1]);
+A("My Best Buy Visa","Citi",0,"1%–5% back","cn","Higher rewards at Best Buy with bonus on gas, dining and groceries. Check Citi for current rates.",[2,2,3,1,1,1]);
+A("Amazon Visa","Chase",0,"1%–3% back","cn","3% at Amazon and Whole Foods without Prime, 2% at restaurants, gas and drugstores.",[2,1,2,1,1,1]);
+A("Southwest Rapid Rewards Premier","Chase",99,"1x–3x points","a","Annual points bonus and bonus points on Southwest purchases.",[1,1,1,2,1,1]);
+A("Hilton Honors Business","American Express (business)",195,"3x–12x points","h","Hilton Gold status and bonus points at Hilton, on flights and on dining.",[3,1.5,3,3,1.5,1.5]);
+A("Wise Debit Card","Wise",0,"No rewards","dn","Multi-currency debit card with low foreign exchange fees. Useful for international spending.",0);
+A("Ally Spending Account Debit","Ally",0,"ATM fee refunds","dn","No cash back, but refunds on ATM fees from other banks each month.",0);
+/* categories 6-11 (streaming, bills, transit, energy, drugstores, entertainment) default to the card's base rate unless listed here */
+var EX={"Chase Ink Business Preferred":{20:3,22:3},"Amazon Visa":{18:3,10:2},"Hilton Honors Business":{13:6},"Southwest Rapid Rewards Premier":{8:2},"Lowe’s Advantage Card":{16:5},"United Gateway Card":{8:2},"Upgrade Triple Cash Rewards Visa":{16:3},"Marriott Bonvoy Bountiful":{13:4.2},"Wells Fargo Autograph Journey":{13:5},"Marriott Bonvoy Boundless":{13:4.8},"Marriott Bonvoy Bold":{13:2.1},"Marriott Bonvoy Brilliant":{13:4.2},"Marriott Bonvoy Bevy":{13:4.2},"Marriott Bonvoy Business":{13:4.2},"Hilton Honors":{13:3.5},"Hilton Honors Surpass":{13:6},"Hilton Honors Aspire":{13:7},"IHG One Rewards Premier":{13:5},"Costco Anywhere Visa":{15:2},"Capital One Walmart Rewards":{19:5},"Target Circle Card":{19:5},"Upgrade Rewards Checking Plus":{6:2,7:2,10:2},"Citizens Summit Reserve World Elite Mastercard":{6:3,11:3},"Chase Sapphire Preferred":{6:3,8:2},"Capital One Savor":{6:3,11:3,13:5},"Amex Blue Cash Preferred":{6:6,8:3},"Wells Fargo Autograph":{6:3,7:3,8:3,20:3},"Amex Green":{8:3},"Amex EveryDay Preferred":{8:2},"Amazon Prime Visa":{8:2,18:5},"World of Hyatt":{8:2,13:4,17:2},"Southwest Rapid Rewards Plus":{8:2},"Uber Visa":{8:5},"Bilt Mastercard":{8:2,14:1},"Chase Freedom Unlimited":{10:3},"Chase Freedom Flex":{10:3},"Citi Strata Premier":{9:3},"Citi Custom Cash":{8:5,9:5,16:5,17:5},"Bank of America Customized Cash Rewards":{9:3,15:2,16:3},"U.S. Bank Altitude Connect":{9:4},"U.S. Bank Triple Cash Rewards":{7:3,9:3,20:3},"U.S. Bank Altitude Go":{6:2},"Chase Ink Business Cash":{7:5,20:5,21:5}};
+function full(n){var b=RT[n],a=b.slice();for(var i=6;i<23;i++){var d=(i===12||i===13)?b[3]:i===14?0:i===18?b[4]:b[5];a[i]=(EX[n]&&EX[n][i]!==undefined)?EX[n][i]:d}var rq=curQ();if(rq)rq.groups.forEach(function(g){if(g.cards.indexOf(n)>-1)g.cats.forEach(function(i){a[i]=+(a[i]+(g.bonus||4)).toFixed(2)})});return a}
+function br(c){return full(c.n)[+cat.slice(1)]}
+render();
+var KL=["Dining","Groceries","Gas","Travel","Online shopping","Everything else","Streaming","Bills & utilities","Transit & rideshare","Energy & EV charging","Drugstores","Entertainment","Flights","Hotels","Rent","Wholesale clubs","Home improvement","Fitness & gyms","Amazon","Walmart & Target","Phone & internet","Office supplies","Shipping & advertising"];
+var wallet=[];try{wallet=JSON.parse(localStorage.getItem("wallet")||"[]")}catch(e){wallet=[]}
+function save(){try{localStorage.setItem("wallet",JSON.stringify(wallet))}catch(e){}}
+function wr(w,j){if(w.r[j]!==undefined)return w.r[j];return(j===12||j===13)?w.r[3]:j===14?0:j===18?w.r[4]:w.r[5]}
+wallet.forEach(function(w){if(w.r&&RT[w.n])w.r=full(w.n)});
+function $(i){return document.getElementById(i)}
+var DD=$("dd");
+function ddFill(){var v=$("addSel").value.trim().toLowerCase(),h="",last="",list=CARDS.filter(function(c){return!v||(c.n+" "+c.i).toLowerCase().indexOf(v)>-1}).sort(function(a,b){return a.i.localeCompare(b.i)||a.n.localeCompare(b.n)});
+list.forEach(function(c){if(c.i!==last){last=c.i;h+='<div class="gh">'+esc(c.i)+'</div>'}h+='<div class="it'+(has(c.n)?' own':'')+'" data-i="'+CARDS.indexOf(c)+'"><span>'+esc(c.n)+(has(c.n)?' <small>(added)</small>':'')+'</span><small>$'+c.f+'</small></div>'});
+DD.innerHTML=h||'<div class="gh">No cards found</div>'}
+function ddOpen(o){if(o){ddFill();DD.classList.remove("hid")}else DD.classList.add("hid")}
+function addCard(c){var m=$("addMsg");if(has(c.n)){m.textContent=c.n+" is already in your cards.";return}wallet.push({n:c.n,f:c.f,r:full(c.n)});$("addSel").value="";m.textContent="Added "+c.n+".";save();draw();ddOpen(false)}
+$("tg").onclick=function(e){e.stopPropagation();ddOpen(DD.classList.contains("hid"))};
+$("addSel").onfocus=function(){ddOpen(true)};$("addSel").oninput=function(){ddOpen(true)};
+$("addSel").onkeydown=function(e){if(e.key==="Escape")ddOpen(false)};
+DD.onclick=function(e){var t=e.target.closest(".it");if(t)addCard(CARDS[+t.getAttribute("data-i")])};
+document.addEventListener("click",function(e){if(!e.target.closest(".cb"))ddOpen(false)});
+$("catSel").innerHTML=KL.map(function(k,i){return'<option value="'+i+'">'+k+'</option>'}).join("");
+KL.forEach(function(l,i){var b=document.createElement("button");b.className="chip"+(i===0?" on":"");b.textContent=l;b.onclick=function(){$("catSel").value=i;[].forEach.call($("chips1").children,function(e){e.classList.remove("on")});b.classList.add("on");draw()};$("chips1").appendChild(b)});
+$("cr").innerHTML=KL.map(function(k,i){return'<label>'+k+' %<input type="number" id="cr'+i+'" min="0" step="0.1" value="1" style="width:80px"></label>'}).join("");
+function has(n){return wallet.some(function(w){return w.n===n})}
+$("addBtn").onclick=function(){var v=$("addSel").value.trim().toLowerCase(),m=$("addMsg");if(!v){m.textContent="Type a card name or bank first.";return}
+var ex=CARDS.filter(function(x){return x.n.toLowerCase()===v}),ms=ex.length?ex:CARDS.filter(function(x){return(x.n+" "+x.i).toLowerCase().indexOf(v)>-1});
+if(ms.length!==1){m.textContent=ms.length?ms.length+" cards match. Pick one from the list.":"No card found. Try fewer words, or add it manually below.";return}
+var c=ms[0];if(has(c.n)){m.textContent=c.n+" is already in your cards.";return}
+wallet.push({n:c.n,f:c.f,r:full(c.n)});$("addSel").value="";m.textContent="Added "+c.n+".";save();draw()};
+$("cadd").onclick=function(){var n=$("cn").value.trim();if(!n||has(n))return;wallet.push({n:n,f:+$("cf").value||0,r:KL.map(function(k,i){return +$("cr"+i).value||0})});$("cn").value="";save();draw()};
+var lastRm=null;
+function rm(i){var w=wallet.splice(i,1)[0];lastRm={w:w,i:i};save();draw();$("rmMsg").innerHTML='Removed '+esc(w.n)+'. <button class="btn g" onclick="undoRm()">Undo</button>'}
+function undoRm(){if(!lastRm)return;wallet.splice(lastRm.i,0,lastRm.w);lastRm=null;save();draw();$("rmMsg").innerHTML=""}
+function addIdx(i){var c=CARDS[i];for(var j=0;j<wallet.length;j++)if(wallet[j].n===c.n){rm(j);return}wallet.push({n:c.n,f:c.f,r:full(c.n)});save();draw()}
+function draw(){
+render();rotBar();
+var kk=+$("catSel").value,q1=$("q1").value.trim().toLowerCase();
+panel1(kk);
+$("wl").innerHTML=wallet.length?wallet.map(function(w,i){var c=CARDS.filter(function(x){return x.n===w.n})[0]||{};if(q1&&(w.n+" "+(c.i||"")).toLowerCase().indexOf(q1)<0)return"";return'<div class="c"><h2>'+esc(w.n)+'</h2><div class="iss">'+esc(c.i||"Custom card")+'</div><div class="stats"><div><b>$'+w.f+'</b><span>Annual fee</span></div><div><b>'+esc(c.r||"Custom")+'</b><span>Rewards rate</span></div></div>'+(c.t?'<p class="pro">'+esc(c.t)+'</p>':'')+'<div class="rt">'+KL.map(function(l,j){var v=wr(w,j);return'<div class="'+(j===kk?'sel':'')+'"><span>'+l+'</span><b>'+rv(w.n,v)+'</b></div>'}).join("")+'</div><button class="btn d" onclick="rm('+i+')">&#10005; Remove from my cards</button></div>'}).join(""):'<div class="empty">No cards yet. Add one below or from the Find cards page.</div>';
+if(wallet.length&&!$("wl").innerHTML.trim())$("wl").innerHTML='<div class="empty">No cards match your search.</div>';
+var k=+$("catSel").value,sp=Math.max(0,+$("sp").value||0),rows=[];
+wallet.forEach(function(w){rows.push({n:w.n,r:wr(w,k),f:w.f,w:1})});
+CARDS.forEach(function(c){if(!has(c.n))rows.push({n:c.n,r:full(c.n)[k],f:c.f,w:0})});
+rows.sort(function(a,b){return b.r-a.r||a.f-b.f});
+var bw=rows.filter(function(x){return x.w})[0],top=rows[0],v;
+if(!bw)v="Add a card you own to see how it compares.";
+else if(!top.w&&top.r>bw.r){var gain=(top.r-bw.r)/100*sp*12;v='For <b>'+KL[k].toLowerCase()+'</b>, use <b>'+esc(bw.n)+'</b> ('+rateTxt(bw.n,bw.r)+'). A new <b>'+esc(top.n)+'</b> would earn '+rateTxt(top.n,top.r)+', about <b>$'+gain.toFixed(0)+'</b> more per year on $'+sp+'/month, before its $'+top.f+' annual fee.'}
+else v='For <b>'+KL[k].toLowerCase()+'</b>, use <b>'+esc(bw.n)+'</b> ('+rateTxt(bw.n,bw.r)+'). Nothing in this list beats it for this category.';
+$("vd").innerHTML='<div class="vd">'+v+'</div>';
+$("cmp").innerHTML=rows.filter(function(x){return x.w&&(!q1||(x.n+" "+((CARDS.filter(function(c){return c.n===x.n})[0]||{}).i||"")).toLowerCase().indexOf(q1)>-1)}).map(function(x){return'<div class="cr"><span>'+esc(x.n)+(x.w?'<span class="in">IN WALLET</span>':'')+'<div class="m">$'+x.f+' annual fee</div></div><span style="text-align:right"><b>'+rv(x.n,x.r)+'</b><div class="m">'+yr(x.n,x.r,sp)+'</div></span></div>'}).join("");
+}
+$("catSel").onchange=draw;$("sp").oninput=draw;$("q").oninput=render;$("q1").oninput=draw;
+function amt(){return Math.max(0,+$("pa1").value||0)}
+/* points/miles cards: rates above are cents per $1, so multiplier = rate / cents-per-point */
+var PV={"Marriott Bonvoy Boundless":0.8,"Marriott Bonvoy Bold":0.7,"Marriott Bonvoy Brilliant":0.7,"Marriott Bonvoy Bevy":0.7,"Marriott Bonvoy Bountiful":0.7,"Marriott Bonvoy Business":0.7,"Hilton Honors":0.5,"Hilton Honors Surpass":0.5,"Hilton Honors Aspire":0.5,"Hilton Honors Business":0.5,"IHG One Rewards Premier":0.5};
+function UNITS(n){var c=CARDS.filter(function(x){return x.n===n})[0];if(!c)return{u:"cash",v:1};return{u:/point/i.test(c.r)?"points":/mile/i.test(c.r)?"miles":"cash",v:PV[n]||1}}
+function rv(n,r){var s=UNITS(n);return s.u==="cash"?r+"%":(+(r/s.v).toFixed(1))+"x"}
+function rateTxt(n,r){var s=UNITS(n);return s.u==="cash"?r+"% back":(+(r/s.v).toFixed(1))+"x "+s.u}
+function earn(n,r,a){var s=UNITS(n),val=(a*r/100).toFixed(2);if(s.u==="cash")return{big:"$"+val,sub:""};return{big:Math.round(a*r/s.v).toLocaleString()+" "+s.u,sub:"worth about $"+val+" ("+s.v+"¢ each) · "}}
+function yr(n,r,sp){var s=UNITS(n),val=(r/100*sp*12).toFixed(0);return s.u==="cash"?"~$"+val+"/yr":"~"+Math.round(r/s.v*sp*12).toLocaleString()+" "+s.u+"/yr (~$"+val+")"}
+function panel(el,rows,label,a,scope){var h='<div class="bh">'+scope+' for <b>'+label+'</b> on a <b>$'+a+'</b> purchase</div>';
+if(!rows.length){el.innerHTML=h+'<div class="m2">No cards to show yet.</div>';return}
+h+='<div class="bg">'+rows.slice(0,2).map(function(x,i){var e=earn(x.n,x.r,a);return'<div class="bc'+(i?'':' first')+'"><div class="bn">'+(i?'Runner-up':'Best pick')+'</div><b>'+esc(x.n)+'</b><div class="bp2"><span>'+rateTxt(x.n,x.r)+'</span><span class="bd">'+e.big+'</span></div><div class="m2">'+e.sub+'$'+x.f+' annual fee</div></div>'}).join("")+'</div><div class="m2">Estimates before any caps or limits.</div>';
+el.innerHTML=h}
+function panel1(k){var el=$("best1");if(!wallet.length){el.innerHTML='<div class="m2">Add the cards you own to see which one is best for this purchase.</div>';return}
+var rows=wallet.map(function(w){return{n:w.n,r:wr(w,k),f:w.f}}).sort(function(a,b){return b.r-a.r||a.f-b.f});
+panel(el,rows,KL[k].toLowerCase(),amt(),'Best of your cards')}
+function panel2(list){var el=$("best2");if(cat.charAt(0)!=="k"){el.innerHTML='<div class="m2">Pick a “Best for” category below to see the top cards for a purchase.</div>';return}
+var k=+cat.slice(1),rows=list.map(function(c){return{n:c.n,r:full(c.n)[k],f:c.f}}).sort(function(a,b){return b.r-a.r||a.f-b.f});
+panel(el,rows,KL[k].toLowerCase(),amt(),'Best of all cards')}
+$("pa1").oninput=$("pa2").oninput=function(){$("pa1").value=$("pa2").value=this.value;draw()};
+function show(p){$("p1").classList.toggle("hid",p!==1);$("fin").classList.toggle("hid",p!==2);$("t1").classList.toggle("on",p===1);$("t2").classList.toggle("on",p===2);try{history.replaceState(null,"",p===2?"#finder":"#cards")}catch(e){}}
+$("t1").onclick=function(){show(1)};$("t2").onclick=function(){show(2)};$("goFind").onclick=function(){show(2);window.scrollTo(0,0)};
+window.onhashchange=function(){show(location.hash==="#finder"?2:1)};
+if(location.hash==="#finder")show(2);
+$("bkShow").onclick=function(){try{$("bk").value=btoa(unescape(encodeURIComponent(JSON.stringify(wallet))));$("bkMsg").textContent="Copy this code and keep it somewhere safe. Paste it into the same box on another device to load your cards."}catch(e){$("bkMsg").textContent="Could not make a code."}};
+$("bkLoad").onclick=function(){try{var a=JSON.parse(decodeURIComponent(escape(atob($("bk").value.trim()))));if(!Array.isArray(a))throw 0;var ok=[];a.slice(0,200).forEach(function(w){if(w&&typeof w.n==="string"&&w.n.length<120&&typeof w.f==="number"&&Array.isArray(w.r)&&w.r.length<=40&&w.r.every(function(x){return typeof x==="number"}))ok.push({n:w.n,f:w.f,r:w.r})});ok.forEach(function(w){if(RT[w.n])w.r=full(w.n)});wallet=ok;save();draw();$("bkMsg").textContent="Loaded "+ok.length+" cards."}catch(e){$("bkMsg").textContent="That code did not work. Check that you pasted all of it."}};
+var clr=0;$("bkClear").onclick=function(){if(!clr){clr=1;this.textContent="Click again to clear all";return}clr=0;this.textContent="Clear all my cards";wallet=[];save();draw();$("bkMsg").textContent="All cards removed."};
+draw();
+</script>
+</body>
+</html>
